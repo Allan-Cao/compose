@@ -2,8 +2,12 @@ services:
   repo-sync:
     image: alpine/git:latest
     restart: unless-stopped
-    env_file:
-      - stack.env
+    environment:
+      REPO: ${REPO}
+      BRANCH: ${BRANCH}
+      SITE_DIR: ${SITE_DIR}
+      SYNC_INTERVAL: ${SYNC_INTERVAL}
+      GITHUB_PAT: ${GITHUB_PAT}
     volumes:
       - personal_site_repo:/repo
       - personal_site:/site
