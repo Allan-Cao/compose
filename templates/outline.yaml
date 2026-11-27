@@ -1,8 +1,25 @@
 services:
   outline:
     image: docker.getoutline.com/outlinewiki/outline:latest
-    env_file:
-      - stack.env
+    environment:
+      URL: ${URL}
+      DATABASE_URL: ${DATABASE_URL}
+      REDIS_URL: ${REDIS_URL}
+      SECRET_KEY: ${SECRET_KEY}
+      NODE_ENV: ${NODE_ENV}
+      PGSSLMODE: ${PGSSLMODE}
+      UTILS_SECRET: ${UTILS_SECRET}
+      FORCE_HTTPS: ${FORCE_HTTPS}
+      FILE_STORAGE: ${FILE_STORAGE}
+      FILE_STORAGE_LOCAL_ROOT_DIR: ${FILE_STORAGE_LOCAL_ROOT_DIR}
+      FILE_STORAGE_UPLOAD_MAX_SIZE: ${FILE_STORAGE_UPLOAD_MAX_SIZE}
+      CF_TOKEN: ${CF_TOKEN}
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_USERNAME: ${SMTP_USERNAME}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      SMTP_FROM_EMAIL: ${SMTP_FROM_EMAIL}
+      SMTP_SECURE: ${SMTP_SECURE}
     volumes:
       - storage-data:/var/lib/outline/data
     depends_on:
@@ -11,8 +28,6 @@ services:
 
   redis:
     image: redis
-    env_file:
-      - stack.env
     expose:
       - "6379"
     # volumes:
@@ -26,8 +41,6 @@ services:
 
   postgres:
     image: postgres:18
-    env_file:
-      - stack.env
     expose:
       - "5432"
     volumes:
